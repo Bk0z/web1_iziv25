@@ -10,19 +10,7 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="body">
-    <header class="header">
-        <a href="index.html"><img src="img/logo.png" width="150"></a>
-    <nav>
-        <ul>
-            <li><a href="index.html">О себе</a></li>
-            <li><a href="skils.html">Компетенции</a></li>
-            <li><a href="summary.html">Резюме</a></li>
-            <li><a href="index.html">Портфолио</a></li>
-            <li><a href="contacts.html">Контакты</a></li>
-            <li><a href="register.html">Регистрация</a></li>
-        </ul>
-    </nav>
-    </header>
+    <?php require 'header.html'; ?>
     <header>
         <div class="input0range">
         <h1>Веб - технологии</h1>
@@ -113,16 +101,6 @@
 
 
     </form>
-<footer>
-    <div class="social">
-        <a href="https://vk.com/bkmzru"><img src="img/vk.png" width="100"></a>
-        <a href="https://t.me/ggBKgg"><img src="img/tg.png" width="100"></a>
-        <a href="https://www.instagram.com/bk.masliny/">
-        <img src="img/inst.png" width="100">
-        <span class="star">*</span></a>
-    </div>
-    <p class="note-meta">* принадлежит компании Meta, признанной экстремистской организацией и запрещённой в РФ</p>
-        Сайт разработал Изосимов Илья, Copyright © 2026
-    </footer>
+    <?php require 'footer.html'; ?>
 </body>
 </html>

@@ -15,20 +15,7 @@
             <span class="theme-thumb"></span>
         </span>
     </button>
-    <header class="header">
-        <a href="index.html"><img src="img/logo.png" width="150"></a>
-    <nav>
-        <ul>
-            <li><a href="index.html">О себе</a></li>
-            <li><a href="skils.html">Компетенции</a></li>
-            <li><a href="summary.html">Резюме</a></li>
-            <li><a href="index.html">Портфолио</a></li>
-            <li><a href="contacts.html">Контакты</a></li>
-            <li><a href="avito.html">Объявления</a></li>
-            <li><a href="register.html">Регистрация</a></li>
-        </ul>
-    </nav>
-    </header>
+    <?php require 'header.html'; ?>
     <header>
         <div class="input0range">
         <h1>Веб - технологии</h1>
@@ -47,36 +34,22 @@
 
 
         <div id="news"></div>
-<footer>
-    <div class="social">
-        <a href="https://vk.com/bkmzru"><img src="img/vk.png" width="100"></a>
-        <a href="https://t.me/ggBKgg"><img src="img/tg.png" width="100"></a>
-        <a href="https://www.instagram.com/bk.masliny/">
-        <img src="img/inst.png" width="100">
-        <span class="star">*</span></a>
-    </div>
-    <p class="note-meta">* принадлежит компании Meta, признанной экстремистской организацией и запрещённой в РФ</p>
-        <p class="note-meta">Сайт разработал Изосимов Илья, Copyright © 2026</p>
-    </footer>
+    <?php require 'footer.html'; ?>
         <script>
             const textareaCount = document.getElementById('textarea_count');
             const textareas = document.getElementById('textareas');
             const announcementForm = document.getElementById('announcement-form');
-            const textareaStorageKey = index => `additional_text_${index}`;
 
             function renderTextareas(count) {
-                textareas.innerHTML = '';
+                textareas.innerHTML =
+                    '<textarea class="input0range" name="additional_text[]"></textarea>'.repeat(count);
 
-                for (let index = 0; index < count; index += 1) {
-                    const textarea = document.createElement('textarea');
-                    textarea.className = 'input0range';
-                    textarea.name = 'additional_text[]';
-                    textarea.value = localStorage.getItem(textareaStorageKey(index)) || '';
+                textareas.querySelectorAll('textarea').forEach((textarea, index) => {
+                    textarea.value = localStorage.getItem(`additional_text_${index}`) || '';
                     textarea.addEventListener('blur', () => {
-                        localStorage.setItem(textareaStorageKey(index), textarea.value);
+                        localStorage.setItem(`additional_text_${index}`, textarea.value);
                     });
-                    textareas.appendChild(textarea);
-                }
+                });
             }
 
             announcementForm.addEventListener('submit', event => {

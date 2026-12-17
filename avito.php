@@ -15,20 +15,7 @@
             <span class="theme-thumb"></span>
         </span>
     </button>
-    <header class="header">
-        <a href="index.html"><img src="img/logo.png" width="150"></a>
-    <nav>
-        <ul>
-            <li><a href="index.html">О себе</a></li>
-            <li><a href="skils.html">Компетенции</a></li>
-            <li><a href="summary.html">Резюме</a></li>
-            <li><a href="index.html">Портфолио</a></li>
-            <li><a href="contacts.html">Контакты</a></li>
-            <li><a href="avito.html">Объявления</a></li>
-            <li><a href="register.html">Регистрация</a></li>
-        </ul>
-    </nav>
-    </header>
+    <?php require 'header.htmll'; ?>
     <header>
         <div class="input0range">
         <h1>Веб - технологии</h1>
@@ -54,17 +41,7 @@
 
 
         <div id="news"></div>
-<footer>
-    <div class="social">
-        <a href="https://vk.com/bkmzru"><img src="img/vk.png" width="100"></a>
-        <a href="https://t.me/ggBKgg"><img src="img/tg.png" width="100"></a>
-        <a href="https://www.instagram.com/bk.masliny/">
-        <img src="img/inst.png" width="100">
-        <span class="star">*</span></a>
-    </div>
-    <p class="note-meta">* принадлежит компании Meta, признанной экстремистской организацией и запрещённой в РФ</p>
-        <p class="note-meta">Сайт разработал Изосимов Илья, Copyright © 2026</p>
-    </footer>
+    <?php require 'footer.html'; ?>
             <script>
             function f1() {
                 const header = document.getElementById('news_header').value;
@@ -82,7 +59,7 @@
                 var now = new Date();
                 var timeString = now.toLocaleTimeString('ru-RU', {hour: '2-digit', minute:'2-digit'}) + ' ' + now.toLocaleDateString('ru-RU');
 
-                div_news.innerHTML =
+                div_news.innerhtml =
                     '<div class="post-main" style="display:flex; align-items:flex-start; gap:16px;">' +
                         '<div class="post-left" style="flex:0 0 auto;"><img class="post-image" src="' + imgSrc + '" style="display:block; width:150px; height:auto;"></div>' +
                         '<div class="post-right" style="flex:1; min-width:0;">' +
